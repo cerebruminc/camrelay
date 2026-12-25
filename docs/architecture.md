@@ -76,7 +76,7 @@ The iOS relay:
 4. Starts the frame server on an ephemeral loopback TCP port.
 5. Adds runtime and transport values to the Simulator launch environment.
 
-Apps launched afterward inherit the runtime. When the runtime loads, it first establishes a lifetime connection to the frame server. Only after that handshake succeeds does it replace the relevant AVFoundation behavior. A synthetic capture session opens a separate frame connection.
+Processes launched afterward inherit the runtime. It activates only in processes whose executable is inside an app bundle: logging or using Objective-C while a system daemon starts can crash that daemon and block apps that depend on it. In an app, the runtime first establishes a lifetime connection to the frame server. Only after that handshake succeeds does it replace the relevant AVFoundation behavior. A synthetic capture session opens a separate frame connection.
 
 If activation fails after the server starts, the relay stops the server before returning the error.
 

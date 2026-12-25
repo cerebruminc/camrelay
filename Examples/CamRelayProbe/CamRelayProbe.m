@@ -287,6 +287,7 @@ static BOOL CamRelayProbeFormatSurfacesAreSafe(AVCaptureDeviceFormat *format) {
         photoOutput.maxPhotoDimensions =
             device.activeFormat.supportedMaxPhotoDimensions.lastObject.CMVideoDimensionsValue;
     }
+    photoOutput.maxPhotoQualityPrioritization = AVCapturePhotoQualityPrioritizationQuality;
     if ([metadataOutput.availableMetadataObjectTypes containsObject:AVMetadataObjectTypeQRCode]) {
         metadataOutput.metadataObjectTypes = @[AVMetadataObjectTypeQRCode];
     }
