@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/cerebruminc/camrelay/compare/v1.0.0...v1.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ios:** activate the runtime only in apps and support photo quality settings ([076b3ff](https://github.com/cerebruminc/camrelay/commit/076b3ff28a78c94322dad983bab2197c5b8fea1e))
+
 ## [1.0.0](https://github.com/cerebruminc/camrelay/compare/v0.1.0...v1.0.0) (2026-10-12)
 
 
