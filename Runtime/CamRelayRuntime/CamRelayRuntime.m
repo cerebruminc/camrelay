@@ -7,6 +7,7 @@
 #import <ImageIO/ImageIO.h>
 #import <QuartzCore/QuartzCore.h>
 #import <arpa/inet.h>
+#import <mach-o/dyld.h>
 #import <math.h>
 #import <objc/runtime.h>
 #import <stdatomic.h>
@@ -344,6 +345,7 @@ static AVFrameRateRange *CamRelayFrameRateRange(void) {
 - (AVFrameRateRange *)videoFrameRateRangeForReactionEffectsInProgress { return nil; }
 - (BOOL)isBackgroundReplacementSupported { return NO; }
 - (AVFrameRateRange *)videoFrameRateRangeForBackgroundReplacement { return nil; }
+- (BOOL)isSemanticStyleRenderingSupported { return NO; }
 - (NSString *)description {
     return [NSString stringWithFormat:@"<CamRelay format %zux%zu @ %d fps>",
         CamRelaySensorWidth(), CamRelaySensorHeight(), CamRelayFixtureFramesPerSecond()];
@@ -3019,6 +3021,15 @@ static void CamRelayReplaceClassMethod(Class class, SEL selector, IMP replacemen
 
 __attribute__((constructor))
 static void CamRelayRuntimeDidLoad(void) {
+    // The Simulator-wide environment also loads this library into system daemons.
+    // Logging or using Objective-C before their main() runs crashes some of them
+    // (GSSCred, fileproviderd), which then blocks WebKit in apps. Only apps need it.
+    char path[PATH_MAX];
+    uint32_t pathSize = sizeof(path);
+    if (_NSGetExecutablePath(path, &pathSize) != 0 || strstr(path, ".app/") == NULL) {
+        return;
+    }
+
     const char *port = getenv("CAMRELAY_PORT");
     if (port == NULL || !CamRelayStartControlConnection()) {
         return;

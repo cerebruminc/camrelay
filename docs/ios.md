@@ -36,6 +36,7 @@ The camera feed is enabled for the whole Simulator:
 
 - CamRelay does not inspect installed apps or select a bundle identifier.
 - Every app launched while the relay is active inherits the runtime.
+- The runtime stays inactive in Simulator system daemons.
 - Multiple app processes can receive the same fixture playback.
 - Fixture changes do not require another app relaunch.
 

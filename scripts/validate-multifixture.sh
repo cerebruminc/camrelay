@@ -73,6 +73,12 @@ if ! control wait --timeout 120s --json >"$RUN_DIR/readiness.json"; then
   exit 1
 fi
 jq -e '.error == null and .status.paused' "$RUN_DIR/readiness.json" >/dev/null
+# System daemons inherit the launch environment but must not load the camera runtime.
+xcrun simctl spawn "$DEVICE" launchctl version >"$RUN_DIR/daemon.log" 2>&1
+if rg -q 'CamRelayRuntime' "$RUN_DIR/daemon.log"; then
+  echo "The runtime activated outside an app process" >&2
+  exit 1
+fi
 xcrun simctl terminate "$DEVICE" org.camrelay.probe >/dev/null 2>&1 || true
 xcrun simctl install "$DEVICE" "$APP"
 PROBE_PID=$(xcrun simctl launch --stdout="$RUN_DIR/probe.log" --stderr="$RUN_DIR/probe.log" \
